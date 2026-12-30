@@ -1,0 +1,217 @@
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Access Terminal</title>
+
+    <style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: #020503;
+        color: #00ff66;
+        font-family: Consolas, monospace;
+        overflow: hidden;
+    }
+
+    header {
+        padding: 18px;
+        border-bottom: 1px solid #00ff6655;
+        text-align: center;
+        font-size: 22px;
+        letter-spacing: 4px;
+        text-shadow: 0 0 12px #00ff66;
+    }
+
+    .status {
+        color: #ff3333;
+        text-align: center;
+        padding: 12px;
+        border-bottom: 1px solid #00ff6633;
+    }
+
+    .container {
+        padding: 20px;
+        height: 65vh;
+        overflow: hidden;
+    }
+
+    .line {
+        margin: 10px 0;
+        font-size: 14px;
+        animation: appear .3s ease;
+        text-shadow: 0 0 5px #00ff66;
+    }
+
+    @keyframes appear {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    .progress-container {
+        margin: 20px;
+        border: 1px solid #00ff66;
+        height: 18px;
+    }
+
+    #progress {
+        background: #00ff66;
+        width: 0%;
+        height: 100%;
+        box-shadow: 0 0 15px #00ff66;
+        transition: width .5s;
+    }
+
+    #percentage {
+        text-align: center;
+        font-size: 18px;
+    }
+
+    .footer {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        padding: 15px;
+        border-top: 1px solid #00ff6644;
+        text-align: center;
+        background: #020503;
+        font-size: 12px;
+    }
+
+    /* PANTALLA FINAL */
+
+    #final {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #020503;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+        flex-direction: column;
+    }
+
+    #final h1 {
+        font-size: clamp(55px, 12vw, 130px);
+        color: #ff1010;
+        text-shadow:
+            0 0 10px red,
+            0 0 30px red,
+            0 0 60px darkred;
+        letter-spacing: 8px;
+        animation: pulse .8s infinite alternate;
+    }
+
+    #final p {
+        color: #00ff66;
+        font-size: 16px;
+        letter-spacing: 3px;
+    }
+
+    @keyframes pulse {
+        from {
+            transform: scale(1);
+            opacity: .75;
+        }
+        to {
+            transform: scale(1.08);
+            opacity: 1;
+        }
+    }
+    </style>
+    </head>
+
+    <body>
+
+    <header>⚡ SYSTEM ACCESS TERMINAL ⚡</header>
+
+    <div class="status">
+        ● SIMULACIÓN DE ANÁLISIS VISUAL
+    </div>
+
+    <div class="container" id="terminal">
+        <div class="line">[SYSTEM] Inicializando terminal...</div>
+        <div class="line">[SYSTEM] Cargando módulos...</div>
+    </div>
+
+    <div class="progress-container">
+        <div id="progress"></div>
+    </div>
+
+    <div id="percentage">0%</div>
+
+    <div class="footer">
+        SECURITY MONITORING SYSTEM | DEMO LOCAL
+    </div>
+
+    <div id="final">
+        <h1>HACKEADO</h1>
+        <p>ANÁLISIS VISUAL FINALIZADO</p>
+    </div>
+
+    <script>
+
+    const terminal = document.getElementById("terminal");
+    const progress = document.getElementById("progress");
+    const percentage = document.getElementById("percentage");
+
+    const messages = [
+        "Iniciando análisis del entorno...",
+        "Preparando módulos de diagnóstico...",
+        "Comprobando conexión local...",
+        "Analizando parámetros de red...",
+        "Identificando características del navegador...",
+        "Procesando registros de demostración...",
+        "Verificando módulos de seguridad...",
+        "Generando informe de análisis...",
+        "Comprobando integridad del sistema...",
+        "Finalizando proceso..."
+    ];
+
+    let count = 0;
+
+    function addLine(message) {
+        const line = document.createElement("div");
+        line.className = "line";
+        line.textContent = "> " + message;
+        terminal.appendChild(line);
+        terminal.scrollTop = terminal.scrollHeight;
+    }
+
+    function runSimulation() {
+
+        if (count < messages.length) {
+
+            addLine(messages[count]);
+
+            count++;
+
+            let value = Math.floor((count / messages.length) * 100);
+
+            progress.style.width = value + "%";
+            percentage.textContent = value + "%";
+
+            setTimeout(runSimulation, 1800);
+
+        } else {
+
+            addLine("PROCESO COMPLETADO");
+
+            setTimeout(() => {
+                document.getElementById("final").style.display = "flex";
+            }, 1800);
+
+        }
+    }
+
+    setTimeout(runSimulation, 1500);
+
+    </script>
+
+    </body>
+    </html>
